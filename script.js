@@ -130,8 +130,10 @@ themeToggler.addEventListener('click', () => {
 
     if (isLight) {
         togglerIcon.innerText = '🌑';
+        localStorage.setItem('tema', 'light');
     } else {
         togglerIcon.innerText = '🔆';
+        localStorage.setItem('tema', 'dark');
     }
 })
 
@@ -156,4 +158,12 @@ function updateFontSize() {
     } else {
         display.style.fontSize = "1.2rem";
     } 
+}
+
+// Local Storage untuk Tema Web
+const savedTheme = localStorage.getItem('tema');
+
+if (savedTheme === 'light') {
+    body.classList.add('light-theme');
+    togglerIcon.innerText = '🌑';
 }
