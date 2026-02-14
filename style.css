@@ -1,0 +1,145 @@
+/* Variabel Warna (Tema Gelap) */
+:root {
+    --bg-body: #121212; /* Latar Belakang Halaman */
+    --bg-calc: #202020; /* Latar belakang kalkulator */
+    --btn-color: #333333; /* Warna tombol angka */
+    --btn-hover: #4d4d4d; /* Warna saat tombol disentuh */
+    --operator: #ff9f0a; /* warna oranye khas operator */
+    --text-main: #ffffff; /* Warna teks putih */
+    --text-sec: #a5a5a5; /* Warna teks sekunder */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--bg-body);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.calculator {
+    width: 320px;
+    background-color: var(--bg-calc);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .5);
+    animation: popIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+#display {
+    font-family: 'Orbitron', sans-serif;
+    width: 100%;
+    height: 100px;
+    background-color: transparent;
+    border: none;
+    font-size: 3.5rem;
+    color: var(--text-main);
+    text-align: right;
+    padding: 20px;
+    outline: none;
+}
+
+.keys {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background-color: #000;
+}
+
+button {
+    height: 80px;
+    border: none;
+    background: var(--btn-color);
+    color: var(--text-main);
+    font-size: 1.5rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+button:hover {
+    background: var(--btn-hover);
+}
+
+button:active {
+    background: #666;
+    transform: scale(0.98);
+}
+
+.operator-btn {
+    background: var(--operator);
+    color: white;
+    font-weight: bold;
+}
+
+.operator-btn:hover {
+    background: #e08900;
+}
+
+.equal-btn {
+    background: #2ecc71;
+    grid-row: span 2;
+    height: 100%;
+}
+
+.equal-btn:hover {
+    background: #09b651;
+}
+
+
+.zero-btn {
+    grid-column: span 2;
+}
+
+/* Style Bright Mode (Tombol Toggle) */
+.theme-toggler {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    cursor: pointer;
+    z-index: 99;
+    font-size: 1.2rem;
+}
+
+body.light-theme {
+    --bg-body: #e0e5e8; /* Latar Belakang Halaman */
+    --bg-calc: #f0f0f3; /* Latar belakang kalkulator */
+    --btn-color: #f0f0f0f3; /* Warna tombol angka */
+    --btn-hover: #ffffff; /* Warna saat tombol disentuh */
+    --operator: #ff9f0a; /* warna oranye khas operator */
+    --text-main: #333333; /* Warna teks hitam */
+    --text-sec: #666666; /* Warna teks sekunder */
+}
+
+body.light-theme .calculator {
+    box-shadow: 20px 20px 60px #bebebe,
+                -20px -20px 60px #ffffff;
+}
+
+body.light-theme button {
+    box-shadow: 5px 5px 5px #bebebe,
+                -5px -5px 5px #ffffff;
+}
+
+/* Animasi Pop Up Loading */
+
+@keyframes popIn {
+    0% {
+        transform: scale(0.5);
+        opacity: 0;
+    }
+    80% {
+        transform: scale(1.05);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(1);
+    }
+}
